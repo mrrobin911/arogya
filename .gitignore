@@ -1,0 +1,10 @@
+# Deployment zip
+up-medical-store-compliance-upload.zip
+
+# Sensitive database credentials (use config/db.example.php as template)
+config/db.php
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log
