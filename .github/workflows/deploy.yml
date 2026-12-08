@@ -1,0 +1,34 @@
+name: Auto Deploy to InfinityFree
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Deploy via FTP
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Sync files to InfinityFree
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          # For primary domain use: /htdocs/
+          # For arogyacare.infinityfreeapp.com use: /arogyacare.infinityfreeapp.com/htdocs/
+          server-dir: /arogyacare.infinityfreeapp.com/htdocs/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            config/db.php
+            config/db.example.php
+            database.sql
+            database_hosting.sql
+            README.md
+            *.zip
